@@ -1,6 +1,8 @@
 const taskForm = document.querySelector("#task-form");
 const taskInput = document.querySelector("#task-input");
 const taskList = document.querySelector("#task-list");
+const taskCount = document.querySelector("#task-count");
+
 
 const tasks = [
   { text: "Initialize the repository", complete: false },
@@ -18,6 +20,7 @@ function renderTasks() {
     item.addEventListener("click", () => toggleTask(index));
     taskList.appendChild(item);
   });
+  updateTaskCount();
 }
 
 function addTask(text) {
@@ -29,6 +32,13 @@ function toggleTask(index) {
   tasks[index].complete = !tasks[index].complete;
   renderTasks();
 }
+
+function updateTaskCount() {
+  const total = tasks.length;
+  const completed = tasks.filter((task) => task.complete).length;
+  taskCount.textContent = `${completed} of ${total} tasks complete`;
+}
+
 
 taskForm.addEventListener("submit", (event) => {
   event.preventDefault();
